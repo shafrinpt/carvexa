@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #060d19;
+  --color-navy-900: #0b1628;
+  --color-navy-800: #13223b;
+  --color-navy-700: #1d2f4f;
+  --color-navy-600: #2a4068;
+  --color-mint-50: #e9fbf6;
+  --color-mint-100: #c9f6ea;
+  --color-mint-300: #74e9cd;
+  --color-mint-400: #20d5ae;
+  --color-mint-500: #14b894;
+  --color-mint-600: #0e9478;
+  --color-surface: #f1f5f9;
+  --shadow-soft: 0 1px 2px rgb(11 22 40 / 0.04), 0 8px 24px -8px rgb(11 22 40 / 0.12);
+  --shadow-glow: 0 10px 40px -10px rgb(32 213 174 / 0.55);
+  --animate-shimmer: shimmer 1.6s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes shimmer { 100% { transform: translateX(100%); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white font-sans text-navy-900 antialiased; }
+  ::selection { @apply bg-mint-400/30; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-mint-400; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility text-gradient { @apply bg-gradient-to-r from-mint-300 via-mint-400 to-white bg-clip-text text-transparent; }
+@utility grid-bg {
+  background-image: linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
