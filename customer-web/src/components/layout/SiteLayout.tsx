@@ -5,7 +5,9 @@ import { Navbar } from './Navbar'
 
 export function SiteLayout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo({ top: 0 }), [pathname])
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />

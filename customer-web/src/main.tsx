@@ -5,6 +5,7 @@ import { Toaster } from 'react-hot-toast'
 import { Provider } from 'react-redux'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { store } from './store'
 import './index.css'
 
@@ -26,7 +27,9 @@ createRoot(document.getElementById('root')!).render(
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <App />
+          <ErrorBoundary>
+            <App />
+          </ErrorBoundary>
           <Toaster position="top-center" toastOptions={{ className: '!rounded-xl !text-sm !font-medium', success: { iconTheme: { primary: '#20D5AE', secondary: '#0B1628' } } }} />
         </BrowserRouter>
       </QueryClientProvider>
