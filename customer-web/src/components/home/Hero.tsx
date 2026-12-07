@@ -64,7 +64,7 @@ export function Hero({ data, isPending }: { data?: HomeData; isPending: boolean 
               alt={banner?.title ?? 'Car in the Carvexa foam wash tunnel'}
               fetchPriority="high"
               decoding="async"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover brightness-[1.18] contrast-[1.08] saturate-[0.9]"
             />
             {!bannerImage && !isPending && HOTSPOTS.map((h, i) => (
               <motion.div
@@ -72,7 +72,7 @@ export function Hero({ data, isPending }: { data?: HomeData; isPending: boolean 
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1 + i * 0.25, duration: 0.4 }}
-                className="group absolute hidden lg:block"
+                className="group absolute hidden xl:block"
                 style={{ left: `${h.x}%`, top: `${h.y}%` }}
               >
                 <span className="absolute -left-3 -top-3 grid h-6 w-6 place-items-center">
@@ -86,7 +86,7 @@ export function Hero({ data, isPending }: { data?: HomeData; isPending: boolean 
                   )}
                 >
                   <span className="h-px w-8 bg-gradient-to-r from-mint-400 to-mint-400/0" />
-                  <span className="rounded-xl border border-white/15 bg-navy-900/60 px-3 py-2 shadow-xl backdrop-blur-md transition group-hover:border-mint-400/60 group-hover:bg-navy-900/80">
+                  <span className="rounded-xl border border-white/15 bg-navy-900/80 px-3 py-2 shadow-xl backdrop-blur-md transition group-hover:border-mint-400/60 group-hover:bg-navy-900/80">
                     <span className="block text-xs font-bold">{h.label}</span>
                     <span className="block max-h-0 overflow-hidden text-[11px] text-slate-300 transition-all duration-300 group-hover:max-h-6">{h.detail}</span>
                   </span>
@@ -98,10 +98,10 @@ export function Hero({ data, isPending }: { data?: HomeData; isPending: boolean 
       </motion.div>
 
       {/* ---- Scrims: readable copy on the left, car stays bright on the right ---- */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900 via-navy-900/70 to-navy-900/40 lg:bg-gradient-to-r lg:from-navy-900 lg:via-navy-900/75 lg:via-35% lg:to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900 via-navy-900/65 to-navy-900/10 lg:bg-gradient-to-r lg:from-navy-900 lg:via-navy-900/70 lg:via-35% lg:to-transparent xl:via-30%" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-navy-900 to-transparent" />
       <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-navy-900/80 to-transparent" />
-      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[30rem] w-[30rem] rounded-full bg-mint-400/15 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[30rem] w-[30rem] rounded-full bg-mint-400/10 blur-3xl" />
 
       {/* ---- Copy ---- */}
       <motion.div style={{ y: reduce ? 0 : contentY, opacity: reduce ? 1 : contentOpacity }} className="container-x flex flex-1 items-center pb-10 pt-32 sm:pt-36">
@@ -171,7 +171,7 @@ export function Hero({ data, isPending }: { data?: HomeData; isPending: boolean 
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-mint-400 text-navy-900"><Sparkles className="h-5 w-5" /></span>
             <p className="text-sm font-semibold leading-tight">What does your car<br className="hidden lg:block" /> need today?</p>
           </div>
-          <div className="-mx-1 flex flex-1 gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:pb-0">
+          <div className="-mx-1 flex flex-1 gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none] lg:pb-0 2xl:[mask-image:none]">
             {isPending
               ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-11 w-32 shrink-0 rounded-2xl bg-white/10" />)
               : data?.categories.map((c) => (
