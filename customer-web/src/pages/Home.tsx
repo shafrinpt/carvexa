@@ -1,15 +1,14 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, BadgeCheck, CalendarCheck, CarFront, CheckCircle2, Droplets, Leaf, ShieldCheck, Sparkles, Star, Timer } from 'lucide-react'
+import { ArrowRight, CalendarCheck, CarFront, CheckCircle2, Droplets, Leaf, ShieldCheck, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useHome } from '@/api/queries'
 import { MediaImage, OfferCard, PackageCard, ReviewCard, SectionHeading, ServiceCard } from '@/components/Cards'
 import { DynamicIcon } from '@/components/DynamicIcon'
 import { Hero } from '@/components/home/Hero'
 import { ButtonLink } from '@/components/ui/Button'
-import { CardSkeleton, ErrorState, Skeleton } from '@/components/ui/Feedback'
+import { CardSkeleton, ErrorState } from '@/components/ui/Feedback'
 import { photoFor, photos } from '@/lib/imagery'
 
-type Hero = { eyebrow?: string; title?: string; subtitle?: string; primary_cta?: string; secondary_cta?: string }
 type Stat = { label: string; value: string }
 type Why = { icon: string; title: string; text: string }
 
@@ -18,8 +17,6 @@ const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }
 export default function Home() {
   const { data, isPending, isError, error, refetch } = useHome()
   const s = data?.settings ?? {}
-  const hero = (s['content.home_hero'] as Hero) ?? {}
-  const banner = data?.banners[0]
   const stats = (s['content.stats'] as Stat[]) ?? []
   const why = (s['content.why_us'] as Why[]) ?? []
   const marquee = [...(data?.categories ?? []).map((c) => c.name), ...(data?.featured_services ?? []).map((f) => f.name)]
