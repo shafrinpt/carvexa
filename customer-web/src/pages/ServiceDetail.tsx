@@ -8,6 +8,7 @@ import { ErrorState, Skeleton } from '@/components/ui/Feedback'
 import { minutes, money } from '@/lib/format'
 import { bookingDraft } from '@/store/bookingDraftSlice'
 import { useAppDispatch } from '@/store'
+import { photoFor } from '@/lib/imagery'
 
 export default function ServiceDetail() {
   const { slug } = useParams()
@@ -27,11 +28,11 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <PageHero eyebrow={s?.category?.name} title={s?.name ?? 'Loading…'} subtitle={s?.short_description} />
+      <PageHero image={photoFor(s?.slug, s?.category?.slug)} eyebrow={s?.category?.name} title={s?.name ?? 'Loading…'} subtitle={s?.short_description} />
       <section className="py-12">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_380px]">
           <div>
-            <div className="aspect-[16/8] overflow-hidden rounded-3xl">{q.isPending ? <Skeleton className="h-full" /> : <MediaImage media={s?.image} alt={s!.name} icon="Sparkles" />}</div>
+            <div className="aspect-[16/8] overflow-hidden rounded-3xl">{q.isPending ? <Skeleton className="h-full" /> : <MediaImage media={s?.image} alt={s!.name} icon="Sparkles" fallback={photoFor(s?.slug, s?.category?.slug)} />}</div>
             <div className="prose mt-8 max-w-none">
               <h2 className="text-2xl font-extrabold">About this service</h2>
               <p className="mt-3 whitespace-pre-line text-slate-600">{s?.description}</p>

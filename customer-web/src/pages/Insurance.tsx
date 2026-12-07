@@ -3,6 +3,7 @@ import { useHome } from '@/api/queries'
 import { PageHero } from '@/components/layout/SiteLayout'
 import { ButtonLink } from '@/components/ui/Button'
 import { useAppSelector } from '@/store'
+import { photos } from '@/lib/imagery'
 
 export default function InsurancePage() {
   const user = useAppSelector((s) => s.auth.user)
@@ -11,7 +12,7 @@ export default function InsurancePage() {
   const to = user ? '/account/insurance' : '/login'
   return (
     <>
-      <PageHero eyebrow="Car insurance" title="Insurance, minus the hassle" subtitle="Compare quotes from licensed partners, keep every policy in one secure vault and get reminded before anything lapses.">
+      <PageHero image={photos.blueSplash} eyebrow="Car insurance" title="Insurance, minus the hassle" subtitle="Compare quotes from licensed partners, keep every policy in one secure vault and get reminded before anything lapses.">
         <div className="mt-8 flex flex-wrap gap-3"><ButtonLink to={to} size="lg">Get a quote</ButtonLink><ButtonLink to={to} size="lg" variant="light">Add an existing policy</ButtonLink></div>
       </PageHero>
       <section className="py-16"><div className="container-x grid gap-5 md:grid-cols-2 lg:grid-cols-4">

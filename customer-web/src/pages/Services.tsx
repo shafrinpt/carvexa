@@ -7,6 +7,7 @@ import { PageHero } from '@/components/layout/SiteLayout'
 import { Input } from '@/components/ui/Form'
 import { CardSkeleton, EmptyState, ErrorState } from '@/components/ui/Feedback'
 import { cn } from '@/lib/cn'
+import { photoFor, photos } from '@/lib/imagery'
 
 /** /services and /services/category/:slug (Car wash, Maintenance, Detailing… are admin-managed categories). */
 export default function Services() {
@@ -19,7 +20,7 @@ export default function Services() {
 
   return (
     <>
-      <PageHero eyebrow={slug ? 'Service category' : 'Our services'} title={slug ? (category.data?.name ?? '…') : 'Everything your car needs'}
+      <PageHero image={slug ? photoFor(slug) : photos.foamWash} eyebrow={slug ? 'Service category' : 'Our services'} title={slug ? (category.data?.name ?? '…') : 'Everything your car needs'}
         subtitle={slug ? (category.data?.description ?? category.data?.tagline) : 'Transparent, vehicle-based pricing. Pick a service and book a slot in seconds.'}>
         <div className="mt-8 max-w-md">
           <div className="relative"><Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

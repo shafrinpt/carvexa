@@ -20,6 +20,12 @@
   --animate-float: float 6s ease-in-out infinite;
   @keyframes shimmer { 100% { transform: translateX(100%); } }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
+  @keyframes kenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  --animate-shine: shine 3.5s ease-in-out infinite;
+  @keyframes shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
 }
 
 @layer base {
@@ -34,4 +40,8 @@
 @utility grid-bg {
   background-image: linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
   background-size: 44px 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns, .animate-marquee, .animate-float, .animate-shine { animation: none !important; }
 }

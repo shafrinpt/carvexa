@@ -3,6 +3,7 @@ import { ArrowRight, BadgePercent, Check, Clock, Copy, Quote } from 'lucide-reac
 import toast from 'react-hot-toast'
 import { Link, useNavigate } from 'react-router-dom'
 import { cn } from '@/lib/cn'
+import { photoFor } from '@/lib/imagery'
 import { date, minutes, money } from '@/lib/format'
 import { bookingDraft } from '@/store/bookingDraftSlice'
 import { useAppDispatch } from '@/store'
@@ -13,9 +14,9 @@ import { Button } from './ui/Button'
 import { Stars } from './ui/Stars'
 
 /** Cloudinary image with an on-brand gradient fallback when no image is set. */
-export function MediaImage({ media, alt, icon, className }: { media?: Media | null; alt: string; icon?: string | null; className?: string }) {
-  const src = media?.thumbnail_url ?? media?.url ?? undefined
-  if (src) return <img src={src} alt={alt} loading="lazy" className={cn('h-full w-full object-cover', className)} />
+export function MediaImage({ media, alt, icon, className, fallback, eager }: { media?: Media | null; alt: string; icon?: string | null; className?: string; fallback?: string; eager?: boolean }) {
+  const src = media?.thumbnail_url ?? media?.url ?? fallback
+  if (src) return <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className={cn('h-full w-full object-cover', className)} />
   return (
     <div className={cn('relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700', className)}>
       <div className="grid-bg absolute inset-0" />
@@ -33,7 +34,8 @@ export function ServiceCard({ service, icon }: { service: Service; icon?: string
   return (
     <motion.article whileHover={{ y: -4 }} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft transition-shadow hover:shadow-xl">
       <Link to={`/services/${service.slug}`} className="relative block aspect-[16/10] overflow-hidden">
-        <MediaImage media={service.image} alt={service.name} icon={icon} className="transition duration-500 group-hover:scale-105" />
+        <MediaImage media={service.image} alt={service.name} icon={icon} fallback={photoFor(service.slug, service.category?.slug)} className="transition duration-700 group-hover:scale-110" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900/50 via-transparent to-transparent" />
         {service.is_featured && <Badge tone="navy" className="absolute left-3 top-3">Popular</Badge>}
       </Link>
       <div className="flex flex-1 flex-col p-5">

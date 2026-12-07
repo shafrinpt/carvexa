@@ -8,12 +8,13 @@ import { CardSkeleton, EmptyState, ErrorState, Spinner } from '@/components/ui/F
 import { minutes, money } from '@/lib/format'
 import { bookingDraft } from '@/store/bookingDraftSlice'
 import { useAppDispatch } from '@/store'
+import { photoFor, photos } from '@/lib/imagery'
 
 export function PackagesPage() {
   const q = usePackages()
   return (
     <>
-      <PageHero eyebrow="Service packages" title="Bundle more, save more" subtitle="Hand-picked combinations of our most popular services." />
+      <PageHero image={photos.detailingSpray} eyebrow="Service packages" title="Bundle more, save more" subtitle="Hand-picked combinations of our most popular services." />
       <section className="py-14"><div className="container-x">
         {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -36,10 +37,10 @@ export function PackageDetailPage() {
   const p = q.data
   return (
     <>
-      <PageHero eyebrow="Package" title={p.name} subtitle={p.short_description} />
+      <PageHero image={photoFor(p.slug, p.name)} eyebrow="Package" title={p.name} subtitle={p.short_description} />
       <section className="py-12"><div className="container-x grid gap-10 lg:grid-cols-[1fr_380px]">
         <div>
-          <div className="aspect-[16/8] overflow-hidden rounded-3xl"><MediaImage media={p.image} alt={p.name} icon="Package" /></div>
+          <div className="aspect-[16/8] overflow-hidden rounded-3xl"><MediaImage media={p.image} alt={p.name} icon="Package" fallback={photoFor(p.slug, p.name)} /></div>
           <p className="mt-8 whitespace-pre-line text-slate-600">{p.description}</p>
           <h2 className="mt-8 text-xl font-extrabold">What’s included</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">{p.services.map((s) => <li key={s.id} className="flex items-center gap-3 rounded-xl bg-surface p-4 text-sm font-medium"><Check className="h-5 w-5 text-mint-500" />{s.name}</li>)}</ul>
